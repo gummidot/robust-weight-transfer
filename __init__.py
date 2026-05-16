@@ -278,7 +278,7 @@ class SelectNonMatched(bpy.types.Operator):
         mesh = bmesh.from_edit_mesh(obj.data)
         mesh.verts.ensure_lookup_table()
         for i, x in enumerate(selects):
-            mesh.verts[i].select_set(x)
+            mesh.verts[i].select_set(bool(x))
         mesh.select_flush(True)
         mesh.select_flush(False)
         bmesh.update_edit_mesh(obj.data, destructive=False)
